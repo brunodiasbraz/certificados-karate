@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Certificados · Tatsu Karate Shotokan</title>
+  <link rel="icon" href="assets/icone.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Certificados</h1>
+    <p>Tatsu Karate Shotokan</p>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>Modelo</legend>
+        <div class="modelos" id="modelos"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Aluno</legend>
+        <label>Nome completo
+          <input id="nome" type="text" autocapitalize="words" placeholder="Nome do aluno">
+        </label>
+        <label>Faixa
+          <select id="faixa"></select>
+        </label>
+        <label id="outraFaixaCampo" hidden>Qual faixa?
+          <input id="outraFaixa" type="text">
+        </label>
+        <div class="linha">
+          <label>Número
+            <input id="grau" type="number" inputmode="numeric" min="1" max="10">
+          </label>
+          <label>Grau
+            <select id="tipoGrau"><option>Kyu</option><option>Dan</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Local e data</legend>
+        <label>Cidade
+          <input id="cidade" type="text">
+        </label>
+        <label>Data
+          <input id="data" type="date">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Professores que assinam</legend>
+        <p class="dica">Ficam salvos neste aparelho para os próximos certificados.</p>
+        <div id="professores"></div>
+        <button type="button" class="secundario" id="adicionar">Adicionar professor</button>
+      </fieldset>
+    </form>
+
+    <section class="previa" aria-label="Prévia do certificado">
+      <canvas id="previa" role="img" aria-label="Prévia do certificado"></canvas>
+      <p id="aviso" role="status" aria-live="polite"></p>
+      <div class="acoes">
+        <button type="button" id="salvar">Salvar PDF</button>
+        <button type="button" id="whatsapp">Enviar pelo WhatsApp</button>
+      </div>
+      <p class="dica">Campos vazios saem com uma linha para preencher à mão.</p>
+    </section>
+  </main>
+
+  <template id="modeloProfessor">
+    <details class="professor">
+      <summary></summary>
+      <label>Nome <input data-campo="nome" type="text" autocapitalize="words"></label>
+      <label>Graduação e registros (uma informação por linha)
+        <textarea data-campo="linhas" rows="4" placeholder="Faixa Preta 1º Dan&#10;TATSU KARATÊ SHOTOKAN&#10;Reg. CBK ..."></textarea>
+      </label>
+      <button type="button" class="remover">Remover professor</button>
+    </details>
+  </template>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="certificado.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
