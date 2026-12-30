@@ -18,6 +18,15 @@ const ASSINATURAS = {
   4: [[598, 1310], [1007, 1240], [1401, 1240], [1795, 1310]],
 };
 
+// De 5 a 8 professores, as assinaturas vão em duas fileiras.
+const MAX_PROFESSORES = 8;
+const COLUNAS = { 2: [850, 1542], 3: [598, 1196, 1795], 4: [598, 1007, 1401, 1795] };
+function posicoesAssinaturas(n) {
+  if (n <= 4) return ASSINATURAS[n] ?? [];
+  const cima = Math.ceil(n / 2);
+  return [...COLUNAS[cima].map((x) => [x, 1130]), ...COLUNAS[n - cima].map((x) => [x, 1345])];
+}
+
 const CENTRO_TEXTO = 1178;
 const LARGURA_TEXTO = 1365;
 const espacos = (n) => '_'.repeat(n);
@@ -114,12 +123,14 @@ function desenharCertificado(canvas, dados, escala) {
   ctx.font = '400 45.5px "Barlow Semi Condensed"';
   escreverLinha(ctx, textoData(dados.cidade, dados.data), 1042);
 
-  const professores = dados.professores.slice(0, 4);
+  const professores = dados.professores.slice(0, MAX_PROFESSORES);
+  const posicoes = posicoesAssinaturas(professores.length);
+  const maxLinhas = professores.length > 4 ? 5 : 7;
   professores.forEach((prof, i) => {
-    const [x, linhaY] = ASSINATURAS[professores.length][i];
+    const [x, linhaY] = posicoes[i];
     ctx.fillRect(x - 182.5, linhaY, 365, 1.6);
     ctx.font = '500 20px "Barlow Semi Condensed"';
-    [prof.nome, ...prof.linhas.split('\n')].map((l) => l.trim()).filter(Boolean).slice(0, 7)
+    [prof.nome, ...prof.linhas.split('\n')].map((l) => l.trim()).filter(Boolean).slice(0, maxLinhas)
       .forEach((texto, n) => escreverEspacado(ctx, texto, x, linhaY + 43 + n * 24, 2.3, 385));
   });
 }

@@ -41,6 +41,7 @@ button { font: inherit; font-weight: 500; min-height: 48px; padding: 10px 18px; 
 #whatsapp { background: #11753f; color: #fff; }
 #aviso { margin: 0; font-weight: 500; }
 #aviso:empty { display: none; }
+button:disabled { opacity: .6; cursor: default; }
 button:hover { filter: brightness(.93); }
 :focus-visible, .modelo:has(:focus-visible) { outline: 3px solid #1a5fd0; outline-offset: 2px; }
 

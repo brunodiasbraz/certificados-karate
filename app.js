@@ -58,7 +58,7 @@ function aplicarPreferencias(p) {
   if (Object.hasOwn(MODELOS, p.modelo)) modelo = p.modelo;
   if (typeof p.cidade === 'string') $('cidade').value = p.cidade;
   if (Array.isArray(p.professores)) {
-    professores = p.professores.slice(0, 4)
+    professores = p.professores.slice(0, MAX_PROFESSORES)
       .map((x) => ({ nome: String(x?.nome ?? ''), linhas: String(x?.linhas ?? '') }));
   }
 }
@@ -109,7 +109,9 @@ function montarProfessores() {
     });
     return item;
   }));
-  $('adicionar').hidden = professores.length >= 4;
+  const cheio = professores.length >= MAX_PROFESSORES;
+  $('adicionar').disabled = cheio;
+  $('adicionar').textContent = cheio ? `Limite de ${MAX_PROFESSORES} professores` : 'Adicionar outro professor';
 }
 
 function baixar(f) {
@@ -174,6 +176,7 @@ async function iniciar() {
     professores.push({ nome: '', linhas: '' });
     montarProfessores();
     atualizar();
+    $('professores').lastElementChild.querySelector('input').focus();
   });
   $('salvar').addEventListener('click', comErro(() => baixar(criarArquivo())));
   $('whatsapp').addEventListener('click', comErro(enviarWhatsapp));
